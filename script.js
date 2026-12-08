@@ -143,7 +143,16 @@
       if (!sec) return;
       e.preventDefault();
       const top = link.dataset.target === "home" ? 0 : sec.getBoundingClientRect().top + window.scrollY - headerH();
-      window.scrollTo({ top: Math.max(0, top) });
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !calm) {
+        // soft cross-fade to the section instead of a long fast scroll; the indicator glides
+        document.startViewTransition(() => {
+          window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+          setTab(link.dataset.target);
+        });
+      } else {
+        window.scrollTo({ top: Math.max(0, top) });
+      }
       history.replaceState(null, "", `#${link.dataset.target}`);
     });
     const spy = () => {

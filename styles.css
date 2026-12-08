@@ -520,3 +520,21 @@ h1, h2, h3, p { margin: 0; }
     width: min(92vw, 400px) !important; height: auto; max-width: none; pointer-events: none;
   }
 }
+
+/* ==========================================================
+   PAGE TRANSITIONS — soft fade between Home / Work / Contact.
+   The menu bar stays still and its indicator glides to the new tab.
+   ========================================================== */
+@view-transition { navigation: auto; }
+.menubar { view-transition-name: menubar; }
+.menu__indicator { view-transition-name: menu-indicator; }
+::view-transition-old(root) { animation: vt-fade-out .22s ease-in both; }
+::view-transition-new(root) { animation: vt-fade-in .42s cubic-bezier(.2, .7, .2, 1) both; }
+::view-transition-old(menubar), ::view-transition-new(menubar) { animation: none; }
+::view-transition-group(menu-indicator) { animation-duration: .42s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

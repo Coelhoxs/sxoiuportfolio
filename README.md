@@ -10,6 +10,7 @@ No build step, no dependencies. Fonts (Exo, Courier Prime, Inter — SIL OFL) ar
 | UX Case Studies | `ux.html` | UX v2 · UX – Phone |
 | Case study: Where is My Break? | `case-study-wimb.html` | CaseStudy/WIMB · Case Study WIMB – Phone |
 | Case study: Home-Finder App | `case-study-home-finder.html` | CaseStudy/Homefinder · Case Study Home-Finder – Phone |
+| Case study: Flowbank App | `case-study-flowbank.html` | CaseStudy/Flowbank · Case Study Flowbank – Phone |
 | UI Showcase | `ui.html` | UI · UI – Phone |
 | Illustrations | `illustrations.html` | Artgallery · Art Gallery – Phone |
 | Fanzine | `fanzine.html` | Fanzine v2 · Fanzine – Phone |

@@ -401,3 +401,7 @@
 
 .case__summary { margin: 0; max-width: 520px; font: 500 18px/28px var(--font-body); color: var(--text3); }
 @media (max-width: 820px) { .case__summary { font-size: 16px; line-height: 24px; } }
+
+/* the title strip sits over the lower arc cards: let clicks pass through to them (arrows and links stay clickable) */
+.arc__bar, .arc__count, .arc__dots { pointer-events: none; }
+.arc__arrow, .arc__link { pointer-events: auto; }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printed clothes — Sxoiu Coelho</title>
+  <meta name="description" content="Clothes printed with illustrations by Sxoiu Coelho.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261208c">
+  <link rel="stylesheet" href="pages.css?v=20261213e">
+</head>
+<body>
+<header class="menubar">
+  <nav class="menu" aria-label="Main" style="--tab:1">
+    <span class="menu__indicator"></span>
+    <a class="menu__tab" href="index.html">Home</a>
+    <a class="menu__tab is-active" href="index.html#work" aria-current="page">Work</a>
+    <a class="menu__tab" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="page">
+  <main class="page__main">
+    <h1 class="h-page">Printed clothes</h1>
+    <p class="lead" style="color:var(--text3)">My illustrations, printed on clothes.</p>
+    <p class="sub" style="font-family:var(--font-body);font-weight:500">Hover or tap a piece to see the artwork behind it.</p>
+    <section class="wears">
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 1">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 1<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 1<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 1 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 2">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 2<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 2<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 2 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 3">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 3<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 3<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 3 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+    </section>
+    <section class="prose" style="margin-top:72px">
+      <h2>About it</h2>
+      <p>[Placeholder] A few lines about this work: who it was for, how the prints were made, and what you like about seeing your drawings on clothes.</p>
+    </section>
+  </main>
+  <div class="footer-bar"></div>
+</div>
+<script src="script.js?v=20261208c"></script>
+<script>
+/* tap on phones flips between the clothing photo and the artwork */
+document.querySelectorAll('.wear__media').forEach((b) => b.addEventListener('click', () => b.classList.toggle('is-art')));
+</script>
+</body>
+</html>

@@ -339,6 +339,8 @@ h1, h2, h3, p { margin: 0; }
 /* Section / Video (Figma: Section / Video, 1728x972) */
 .d-video { position: absolute; top: 1098px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
 .d-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* stickers placed over the video (Figma: Section / Video), positioned as % so the phone version scales with them */
+.video-sticker { position: absolute; height: auto; pointer-events: none; }
 
 .d-work { position: absolute; top: 2070px; left: 0; width: 1728px; height: 1136px; }
 .d-work__bg {

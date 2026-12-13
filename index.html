@@ -7,7 +7,7 @@
   <meta name="description" content="Sxoiu Coelho, Product Designer based in Berlin. UX/UI design, illustration and fanzine.">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208c">
+  <link rel="stylesheet" href="styles.css?v=20261213a">
   <link rel="stylesheet" href="animations.css?v=202611231625">
 </head>
 <body>
@@ -77,6 +77,11 @@
       <img class="d-freya anim-freya-d" src="assets/freya.webp" alt="">
     </section>
 
+    <section class="d-video" data-section="video">
+      <video class="d-video__player" data-reel src="assets/video/home-reel.mp4" poster="assets/video/home-reel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="pill d-video__sound" type="button" data-reel-sound aria-pressed="false">Sound on</button>
+    </section>
+
     <section class="d-work" data-section="work">
       <div class="d-work__bg"><img src="assets/work-bg-desktop.webp" alt=""></div>
       <div class="d-work__carousel" data-carousel></div>
@@ -110,6 +115,11 @@
     </div>
   </section>
 
+  <section class="m-video" data-section="video">
+    <video class="m-video__player" data-reel src="assets/video/home-reel.mp4" poster="assets/video/home-reel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="pill m-video__sound" type="button" data-reel-sound aria-pressed="false">Sound on</button>
+  </section>
+
   <section class="m-work" data-section="work">
     <div class="m-work__bg"><img src="assets/work-bg-mobile.webp" alt=""></div>
     <div class="m-work__inner">
@@ -139,5 +149,22 @@
 
 
 <script src="script.js?v=20261208c"></script>
+<script>
+/* Home reel: play while on screen, one sound toggle for both layouts */
+(() => {
+  const vids = [...document.querySelectorAll('[data-reel]')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: 0.25 });
+  vids.forEach((v) => io.observe(v));
+  document.querySelectorAll('[data-reel-sound]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('[data-reel]');
+    v.muted = !v.muted;
+    if (!v.muted) v.play().catch(() => {});
+    b.textContent = v.muted ? 'Sound on' : 'Sound off';
+    b.setAttribute('aria-pressed', String(!v.muted));
+  }));
+})();
+</script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="description" content="Video and 3D motion work by Sxoiu Coelho.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=20261208c">
-  <link rel="stylesheet" href="pages.css?v=20261213h">
+  <link rel="stylesheet" href="pages.css?v=20261213j">
 </head>
 <body>
 <header class="menubar">
@@ -19,52 +19,20 @@
   </nav>
 </header>
 
-<div class="page">
-  <div class="page__bg" aria-hidden="true"><span style="top:82px"><img src="assets/page-bg.svg" alt=""></span><span style="top:1194px"><img src="assets/page-bg.svg" alt=""></span></div>
-  <main class="page__main">
-    <h1 class="h-section">Videos</h1>
-    <section class="vids">
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#d6cef0"></div>
-        <h2 class="vid__title">Video 1 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#cee2de"></div>
-        <h2 class="vid__title">Video 2 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#f0dace"></div>
-        <h2 class="vid__title">Video 3 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#e2d6ec"></div>
-        <h2 class="vid__title">Video 4 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#d4e0f0"></div>
-        <h2 class="vid__title">Video 5 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-      <article class="vid">
-        <div class="vid__media vid__media--ph" style="--ph:#ece6ce"></div>
-        <h2 class="vid__title">Video 6 title</h2>
-        <p class="vid__meta">Where it was shown · year</p>
-      </article>
-    </section>
-
-    <section class="prose">
-      <h2>About it</h2>
-      <p>[Placeholder] A few lines about your video work: what the visuals are, where they were shown, and how you make them.</p>
-    </section>
+<div class="page page--reels">
+  <main class="reels" aria-label="Videos">
+    <h1 class="visually-hidden">Videos</h1>
+    <video class="reel" src="assets/video/reel-cliff.mp4?v=20261213a" poster="assets/video/reel-cliff.jpg?v=20261213a" autoplay muted loop playsinline preload="metadata" aria-label="3D chrome creature floating in front of a sandstone cliff and birch trees"></video>
+    <video class="reel" src="assets/video/home-reel.mp4?v=20261213a" poster="assets/video/home-reel.jpg?v=20261213a" autoplay muted loop playsinline preload="metadata" aria-label="3D chrome creature floating over snowy bushes"></video>
   </main>
   <div class="footer-bar"></div>
 </div>
-
 <dialog class="lightbox"><img src="" alt=""><button class="lightbox__close" aria-label="Close">×</button></dialog>
+<script>
+/* play each video only while it is on screen */
+(() => { const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
+  document.querySelectorAll('.reel').forEach((v) => io.observe(v)); })();
+</script>
 <script src="script.js?v=20261208c"></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
   <meta name="description" content="Sxoiu Coelho, Product Designer based in Berlin. UX/UI design, illustration and fanzine.">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213c">
-  <link rel="stylesheet" href="animations.css?v=20261213c">
+  <link rel="stylesheet" href="styles.css?v=20261213b">
+  <link rel="stylesheet" href="animations.css?v=202611231625">
 </head>
 <body>
 
@@ -74,12 +74,12 @@
         <a class="pill pill--full" href="illustrations.html">Illustrations</a>
         <a class="pill pill--full" href="fanzine.html">Fanzine</a>
       </nav>
+      <img class="d-freya anim-freya-d" src="assets/freya.webp" alt="">
     </section>
-
-    <img class="d-freya anim-freya-d" src="assets/freya.webp" alt="">
 
     <section class="d-video" data-section="video">
       <video class="d-video__player" data-reel src="assets/video/home-reel.mp4?v=20261213a" poster="assets/video/home-reel.jpg?v=20261213a" autoplay muted loop playsinline preload="metadata"></video>
+      <img class="d-video__bat" src="assets/freya.webp" alt="" aria-hidden="true">
     </section>
 
     <section class="d-work" data-section="work">
@@ -117,6 +117,7 @@
 
   <section class="m-video" data-section="video">
     <video class="m-video__player" data-reel src="assets/video/home-reel.mp4?v=20261213a" poster="assets/video/home-reel.jpg?v=20261213a" autoplay muted loop playsinline preload="metadata"></video>
+    <img class="m-video__bat" src="assets/freya.webp" alt="" aria-hidden="true">
   </section>
 
   <section class="m-work" data-section="work">
@@ -149,18 +150,6 @@
 
 <script src="script.js?v=20261208c"></script>
 <script>
-/* Mobile bat: same flight as Figma, with dips down over the video */
-(() => {
-  const bat = document.querySelector('.m-freya'), vid = document.querySelector('.m-video');
-  if (!bat || !vid) return;
-  const css = document.createElement('style'); document.head.appendChild(css);
-  const set = () => {
-    const o = bat.parentElement.getBoundingClientRect(), v = vid.getBoundingClientRect();
-    const dip = Math.round(v.top + v.height / 2 - (o.top + 53) - 64);
-    css.textContent = `@keyframes kf_5579_592_--motion-translate-y_0 { 0% { --motion-translate-y: 171.468399; } 9.091% { --motion-translate-y: ${dip}; } 18.182% { --motion-translate-y: 185.093964; } 27.273% { --motion-translate-y: ${dip + 12}; } 36.364% { --motion-translate-y: 194.126785; } 45.455% { --motion-translate-y: -146.864471; } 54.545% { --motion-translate-y: -428.533142; } 63.636% { --motion-translate-y: ${dip - 12}; } 72.727% { --motion-translate-y: -431.674744; } 90.909% { --motion-translate-y: ${dip}; } 100% { --motion-translate-y: -340.683167; } }`;
-  };
-  set(); addEventListener('resize', set); addEventListener('load', set);
-})();
 /* Home reel: play while on screen, pause when off screen */
 (() => {
   const vids = [...document.querySelectorAll('[data-reel]')];

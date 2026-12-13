@@ -7,7 +7,7 @@
   <meta name="description" content="Clothes printed with illustrations by Sxoiu Coelho.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=20261208c">
-  <link rel="stylesheet" href="pages.css?v=202611231625">
+  <link rel="stylesheet" href="pages.css?v=20261213e">
 </head>
 <body>
 <header class="menubar">
@@ -20,37 +20,50 @@
 </header>
 
 <div class="page">
-  <div class="page__bg" aria-hidden="true"><span style="top:82px"><img src="assets/page-bg.svg" alt=""></span><span style="top:1194px"><img src="assets/page-bg.svg" alt=""></span></div>
   <main class="page__main">
-    <h1 class="h-section">Printed clothes</h1>
-    <div class="arc" data-arc>
-      <div class="arc__stage">
-          <button class="arc__card" data-full="assets/clothes/placeholder-1.webp" data-title="Piece 1 name" aria-label="Piece 1 name, 1 of 7"><img src="assets/clothes/placeholder-1.webp" alt="Placeholder for clothing photo 1"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-2.webp" data-title="Piece 2 name" aria-label="Piece 2 name, 2 of 7"><img src="assets/clothes/placeholder-2.webp" alt="Placeholder for clothing photo 2"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-3.webp" data-title="Piece 3 name" aria-label="Piece 3 name, 3 of 7"><img src="assets/clothes/placeholder-3.webp" alt="Placeholder for clothing photo 3" loading="lazy"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-4.webp" data-title="Piece 4 name" aria-label="Piece 4 name, 4 of 7"><img src="assets/clothes/placeholder-4.webp" alt="Placeholder for clothing photo 4" loading="lazy"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-5.webp" data-title="Piece 5 name" aria-label="Piece 5 name, 5 of 7"><img src="assets/clothes/placeholder-5.webp" alt="Placeholder for clothing photo 5" loading="lazy"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-6.webp" data-title="Piece 6 name" aria-label="Piece 6 name, 6 of 7"><img src="assets/clothes/placeholder-6.webp" alt="Placeholder for clothing photo 6" loading="lazy"></button>
-          <button class="arc__card" data-full="assets/clothes/placeholder-7.webp" data-title="Piece 7 name" aria-label="Piece 7 name, 7 of 7"><img src="assets/clothes/placeholder-7.webp" alt="Placeholder for clothing photo 7" loading="lazy"></button>
-      </div>
-      <div class="arc__bar">
-        <button class="arc__arrow arc__arrow--prev" aria-label="Previous piece">‹</button>
-        <p class="arc__title" aria-live="polite">Piece 1 name</p>
-        <button class="arc__arrow arc__arrow--next" aria-label="Next piece">›</button>
-      </div>
-      <p class="arc__count">01 / 07</p>
-      <div class="arc__dots" aria-hidden="true"></div>
-    </div>
-
-    <section class="prose">
+    <h1 class="h-page">Printed clothes</h1>
+    <p class="lead" style="color:var(--text3)">My illustrations, printed on clothes.</p>
+    <p class="sub" style="font-family:var(--font-body);font-weight:500">Hover or tap a piece to see the artwork behind it.</p>
+    <section class="wears">
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 1">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 1<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 1<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 1 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 2">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 2<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 2<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 2 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+      <article class="wear">
+        <button class="wear__media" type="button" aria-label="Show the artwork for piece 3">
+          <span class="wear__photo wear__ph">Photo of the clothing piece 3<br><small>worn or flat-lay</small></span>
+          <span class="wear__art wear__ph">Artwork 3<br><small>the design on its own</small></span>
+          <span class="wear__hint">See the art</span>
+        </button>
+        <h2 class="wear__name">Piece 3 name</h2>
+        <p class="wear__meta">T-shirt · Screen print · 2024</p>
+      </article>
+    </section>
+    <section class="prose" style="margin-top:72px">
       <h2>About it</h2>
-      <p>[Placeholder] A few lines about this work: who the clothes were made for, how the prints were made, and what it means to you to see your drawings worn every day.</p>
+      <p>[Placeholder] A few lines about this work: who it was for, how the prints were made, and what you like about seeing your drawings on clothes.</p>
     </section>
   </main>
   <div class="footer-bar"></div>
 </div>
-
-<dialog class="lightbox"><img src="" alt=""><button class="lightbox__close" aria-label="Close">×</button></dialog>
 <script src="script.js?v=20261208c"></script>
+<script>
+/* tap on phones flips between the clothing photo and the artwork */
+document.querySelectorAll('.wear__media').forEach((b) => b.addEventListener('click', () => b.classList.toggle('is-art')));
+</script>
 </body>
 </html>

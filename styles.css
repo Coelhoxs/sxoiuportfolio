@@ -333,22 +333,12 @@ h1, h2, h3, p { margin: 0; }
   padding: 0 31px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
-.d-freya { position: absolute; top: 788px; left: 86px; width: 193px; height: 189px; object-fit: cover; pointer-events: none; }
+.d-freya { position: absolute; top: 778px; left: 86px; z-index: 3; width: 193px; height: 189px; object-fit: cover; pointer-events: none; }
 
 /* Section / Work */
 /* Section / Video (Figma: Section / Video, 1728x972) */
 .d-video { position: absolute; top: 1098px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
 .d-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* the Home bat also flies over the video: a looping path across the 1728x972 frame */
-.d-video__bat {
-  position: absolute; top: 0; left: 0; width: 193px; height: 189px; pointer-events: none; z-index: 2;
-  offset-path: path("M -260 640 C 120 300, 420 180, 700 380 S 1180 760, 1420 420 S 1640 60, 1380 120 S 900 260, 760 560 S 300 900, 120 700 S -40 420, -260 640");
-  offset-rotate: 0deg; offset-anchor: center;
-  animation: bat-fly 32s linear infinite, bat-flap .9s ease-in-out infinite alternate;
-}
-@keyframes bat-fly { to { offset-distance: 100%; } }
-@keyframes bat-flap { from { scale: 1 1; } to { scale: 1 .82; } }
-@media (prefers-reduced-motion: reduce) { .d-video__bat, .m-video__bat { animation: none; offset-distance: 22%; } }
 
 .d-work { position: absolute; top: 2070px; left: 0; width: 1728px; height: 1136px; }
 .d-work__bg {
@@ -437,7 +427,7 @@ h1, h2, h3, p { margin: 0; }
   .m-hero > *, .m-contact > * { width: 100%; max-width: 440px; margin-inline: auto; }
 
   /* fit the visible screen (in-app browsers are shorter than 852px) and keep the content centred in it */
-  .m-hero { padding: 104px 20px 40px; gap: 28px; position: relative; min-height: 100vh; min-height: 100svh; }
+  .m-hero { padding: 104px 20px 40px; gap: 28px; position: relative; min-height: 100vh; min-height: 100svh; overflow-x: clip; overflow-y: visible; z-index: 2; }
   .m-headline {
     font: 700 36px/1.15 var(--font-display);
     letter-spacing: .1753px;
@@ -452,12 +442,6 @@ h1, h2, h3, p { margin: 0; }
 
   .m-video { position: relative; aspect-ratio: 16 / 9; background: #131217; overflow: hidden; }
   .m-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .m-video__bat {
-    position: absolute; top: 0; left: 0; width: 64px; height: 63px; pointer-events: none; z-index: 2;
-    offset-path: path("M -60 140 C 30 70, 100 40, 160 85 S 270 170, 325 95 S 375 15, 315 28 S 205 60, 172 126 S 70 205, 28 158 S -10 95, -60 140");
-    offset-rotate: 0deg; offset-anchor: center;
-    animation: bat-fly 26s linear infinite, bat-flap .9s ease-in-out infinite alternate;
-  }
   .m-work { position: relative; height: 852px; overflow: hidden; }
   .m-work__bg { position: absolute; inset: 0; opacity: .58; overflow: hidden; pointer-events: none; }
   .m-work__bg img {

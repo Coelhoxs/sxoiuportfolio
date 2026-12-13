@@ -452,13 +452,14 @@ h1, h2, h3, p { margin: 0; }
     transform: rotate(180deg);
   }
   .m-work__inner { position: relative; width: 390px; height: 852px; margin: 0 auto; }
+  /* phone: Illustrations first, then UI / UX */
   .m-work__top {
-    position: absolute; top: 54px; left: 50%;
+    position: absolute; top: 518px; left: 50%;
     transform: translateX(-50%);
     display: flex; gap: 10px;
   }
   .m-work__top .pill { padding: 0 14px; }
-  .m-work__carousel { position: absolute; top: 129.83px; left: 20px; width: 350px; height: 227.5px; }
+  .m-work__carousel { position: absolute; top: 593.83px; left: 20px; width: 350px; height: 227.5px; }
   .m-work__carousel-scale {
     position: absolute; top: -7.83px; left: calc(50% + .39px);
     width: 394.78px; height: 239.5px;
@@ -468,13 +469,13 @@ h1, h2, h3, p { margin: 0; }
   /* bigger tap targets for the tiny scaled arrows */
   .m-work__carousel-scale .carousel__arrow::after { content: ""; position: absolute; inset: -30px; }
   .m-work__ill {
-    position: absolute; top: 362.16px; left: 60px;
+    position: absolute; top: 116px; left: 60px;
     width: 270px; height: 382.01px;
     border-radius: 17.273px; overflow: hidden;
   }
   .m-work__ill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .m-work__ill::after { padding: 1px; }
-  .m-work__art { position: absolute; top: 764.17px; left: 53px; width: 284px; display: flex; gap: 12px; }
+  .m-work__art { position: absolute; top: 54px; left: 53px; width: 284px; display: flex; gap: 12px; }
   .m-work__art .pill { width: 136px; padding: 0 8px; }
 
   .m-contact { gap: 20px; }

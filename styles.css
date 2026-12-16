@@ -298,7 +298,7 @@ h1, h2, h3, p { margin: 0; }
 .desk { width: 1728px; zoom: var(--z, 1); }
 .desk__canvas {
   position: relative;
-  height: 4323px;
+  height: 5295px;
   background: var(--cream);
   overflow: hidden;
 }
@@ -337,7 +337,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Section / Work */
 /* Section / Video (Figma: Section / Video, 1728x972) */
-.d-video { position: absolute; top: 1098px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
+.d-video { position: absolute; top: 2070px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
 .d-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* stickers placed over the video (Figma: Section / Video), positioned as % so the phone version scales with them */
 .video-sticker { position: absolute; height: auto; pointer-events: none; }
@@ -345,7 +345,7 @@ h1, h2, h3, p { margin: 0; }
 .video-link { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 .video-sticker { z-index: 2; }
 
-.d-work { position: absolute; top: 2070px; left: 0; width: 1728px; height: 1136px; }
+.d-work { position: absolute; top: 3042px; left: 0; width: 1728px; height: 1136px; }
 .d-work__bg {
   position: absolute; top: 0; left: 0;
   width: 1728px; height: 1107px;
@@ -392,7 +392,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Section / Contact */
 .d-contact {
-  position: absolute; top: 3177px; left: 0;
+  position: absolute; top: 4149px; left: 0;
   width: 1728px; height: 1146px;
   background: var(--cream);
   z-index: 2;
@@ -570,4 +570,54 @@ h1, h2, h3, p { margin: 0; }
     box-shadow: inset 0 4px 4px rgba(12, 26, 61, .25), inset 1px 1px 1px rgba(255, 255, 255, .6), inset -1px -1px 1px rgba(255, 255, 255, .25);
   }
   .desk .pill:hover::before, .desk .pill:focus-visible::before { opacity: 0; }
+}
+
+/* ---------- My Voice Journal, full screen before the video ---------- */
+/* page-turner rules copied from pages.css so the Home page can show a zine */
+/* ---------- Fanzine page turner ---------- */
+.zine { position: relative; margin: 40px auto 0; width: 100%; max-width: 1200px; }
+.zine__stage { position: relative; margin: 0 auto; width: calc(100% - 200px); aspect-ratio: 1000 / 707; perspective: 2200px; }
+/* Each view is one image exported from Figma (Zine Page Turner variants), cropped to the 1000×707 book area */
+.zine__spread {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .22)); /* Figma page shadow: 0 24 48 -8 */
+  transition: opacity .3s ease-out; /* Figma: Dissolve, 300ms, ease out */
+}
+.zine__spread.is-current { opacity: 1; }
+.zine__hit { position: absolute; top: 0; width: 50%; height: 100%; z-index: 1; cursor: pointer; }
+.zine__hit--left { left: 0; }
+.zine__hit--right { left: 50%; }
+.zine__hit:disabled { cursor: default; }
+.zine__hit:focus-visible { outline: 2px solid var(--text3); outline-offset: -2px; }
+.zine__arrow {
+  position: absolute; top: 50%; z-index: 2;
+  width: 64px; height: 64px; margin-top: -40px;
+  transition: opacity .25s, transform .2s;
+}
+.zine__arrow img { width: 100%; height: 100%; }
+.zine__arrow--prev { left: 18px; transform: scaleX(-1); }
+.zine__arrow--next { right: 18px; }
+.zine__arrow:disabled { opacity: .3; cursor: default; }
+.zine__label { margin-top: 40px; text-align: center; font: 600 16px/normal var(--font-body); letter-spacing: .8px; color: var(--text3); }
+@media (max-width: 820px) {
+  .zine__stage { width: calc(100% - 56px); }
+  .zine__arrow { width: 40px; height: 40px; margin-top: -24px; }
+  .zine__arrow--prev { left: -10px; } .zine__arrow--next { right: -10px; }
+  .zine__label { margin-top: 20px; font-size: 13px; }
+}
+
+.zine-feature { background: #d9dcbb; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.zine-feature .zine { margin: 0 auto; width: min(1320px, 100%); flex: none; }
+.zine-feature__link { margin-top: 18px; font: 500 15px/20px var(--font-body); color: #3a3974; opacity: .7; text-decoration: none; }
+.zine-feature__link:hover { opacity: 1; text-decoration: underline; }
+.d-zine { position: absolute; top: 1098px; left: 0; width: 1728px; height: 972px; }
+.d-zine .zine { max-width: 1320px; }
+@media (max-width: 820px) {
+  .m-zine { position: relative; min-height: 100vh; min-height: 100svh; padding: 88px 0 32px; }
+  .m-zine .zine { width: 100%; }
+  .m-zine .zine__stage { width: calc(100% - 64px); aspect-ratio: 500 / 707; }   /* one page at a time on phones */
 }

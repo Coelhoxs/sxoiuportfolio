@@ -7,7 +7,7 @@
   <meta name="description" content="Sxoiu Coelho, Product Designer based in Berlin. UX/UI design, illustration and fanzine.">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261216c">
+  <link rel="stylesheet" href="styles.css?v=20261216e">
   <link rel="stylesheet" href="animations.css?v=202611231625">
 </head>
 <body>
@@ -78,6 +78,21 @@
       <img class="d-freya anim-freya-d" src="assets/freya.webp" alt="">
     </section>
 
+    <section class="d-zine zine-feature" data-section="zine" aria-label="My Voice Journal zine">
+      <div class="zine" data-zine data-pages='[{"src":"assets/my-voice-journal/front-cover.webp","label":"Front cover","alt":"My Voice Journal, front cover"},{"src":"assets/my-voice-journal/pages-02-03.webp","label":"Pages 2–3","alt":"My Voice Journal, pages 2 and 3"},{"src":"assets/my-voice-journal/back-cover.webp","label":"Back cover","alt":"My Voice Journal, back cover"}]'>
+        <div class="zine__stage">
+          <img class="zine__spread is-current" src="assets/my-voice-journal/front-cover.webp" alt="My Voice Journal, front cover">
+          <img class="zine__spread" alt="" aria-hidden="true">
+          <button class="zine__hit zine__hit--left" aria-label="Previous pages"></button>
+          <button class="zine__hit zine__hit--right" aria-label="Next pages"></button>
+        </div>
+        <button class="zine__arrow zine__arrow--prev" aria-label="Previous spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+        <button class="zine__arrow zine__arrow--next" aria-label="Next spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+        <p class="zine__label" aria-live="polite">Front cover</p>
+      </div>
+      <a class="zine-feature__link" href="my-voice-journal.html">My Voice Journal · Zine · 2026</a>
+    </section>
+
     <section class="d-video" data-section="video">
       <video class="d-video__player" data-reel src="assets/video/home-reel.mp4?v=20261213a" poster="assets/video/home-reel.jpg?v=20261213a" autoplay muted loop playsinline preload="metadata"></video>
       <a class="video-link" href="videos.html" aria-label="See my videos"></a>
@@ -115,6 +130,21 @@
       <div class="m-cursor anim-cursor-m"><img src="assets/cursor-mobile.svg" alt=""></div>
       <img class="m-freya anim-freya-m" src="assets/freya.webp" alt="">
     </div>
+  </section>
+
+  <section class="m-zine zine-feature" data-section="zine" aria-label="My Voice Journal zine">
+    <div class="zine" data-zine data-pages='[{"src":"assets/my-voice-journal/page-1.webp","label":"Front cover","alt":"My Voice Journal, front cover"},{"src":"assets/my-voice-journal/page-2.webp","label":"Page 2","alt":"My Voice Journal, page 2"},{"src":"assets/my-voice-journal/page-3.webp","label":"Page 3","alt":"My Voice Journal, page 3"},{"src":"assets/my-voice-journal/page-4.webp","label":"Back cover","alt":"My Voice Journal, back cover"}]'>
+      <div class="zine__stage">
+        <img class="zine__spread is-current" src="assets/my-voice-journal/page-1.webp" alt="My Voice Journal, front cover">
+        <img class="zine__spread" alt="" aria-hidden="true">
+        <button class="zine__hit zine__hit--left" aria-label="Previous page"></button>
+        <button class="zine__hit zine__hit--right" aria-label="Next page"></button>
+      </div>
+      <button class="zine__arrow zine__arrow--prev" aria-label="Previous spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+      <button class="zine__arrow zine__arrow--next" aria-label="Next spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+      <p class="zine__label" aria-live="polite">Front cover</p>
+    </div>
+    <a class="zine-feature__link" href="my-voice-journal.html">My Voice Journal · Zine · 2026</a>
   </section>
 
   <section class="m-video" data-section="video">

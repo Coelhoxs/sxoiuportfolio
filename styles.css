@@ -551,3 +551,23 @@ h1, h2, h3, p { margin: 0; }
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- Desktop: ghost buttons (draft) ----------
+   At rest the Home buttons are see-through, like the faded titles in a list;
+   hovering one brings back the full pill. Only for a mouse, so phones keep solid buttons. */
+@media (hover: hover) and (pointer: fine) {
+  .desk .pill {
+    --pill-fill: transparent;
+    --pill-text: rgba(36, 34, 52, .45);
+    box-shadow: none;
+    transition: background-color .3s ease-out, color .3s ease-out, box-shadow .3s ease-out, transform .12s ease-out;
+  }
+  .desk .pill::before { opacity: .35; }
+  .desk .d-video .pill, .desk .d-work .pill { --pill-text: rgba(255, 255, 255, .6); }
+  .desk .pill:hover, .desk .pill:focus-visible, .desk .pill:active {
+    --pill-fill: rgba(234, 242, 167, .8);
+    --pill-text: #3a3974;
+    box-shadow: inset 0 4px 4px rgba(12, 26, 61, .25), inset 1px 1px 1px rgba(255, 255, 255, .6), inset -1px -1px 1px rgba(255, 255, 255, .25);
+  }
+  .desk .pill:hover::before, .desk .pill:focus-visible::before { opacity: 0; }
+}

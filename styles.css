@@ -619,5 +619,10 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 820px) {
   .m-zine { position: relative; min-height: 100vh; min-height: 100svh; padding: 88px 0 32px; }
   .m-zine .zine { width: 100%; }
-  .m-zine .zine__stage { width: calc(100% - 64px); aspect-ratio: 500 / 707; }   /* one page at a time on phones */
+  .m-zine .zine__stage { width: calc(100% - 40px); aspect-ratio: 500 / 707; }   /* one page at a time on phones */
+  /* arrows sit under the page, either side of the page label, so they are never cut by the screen edge */
+  .m-zine .zine__label { margin-top: 26px; min-height: 20px; line-height: 20px; }
+  .m-zine .zine__arrow { top: auto; bottom: -12px; margin-top: 0; width: 44px; height: 44px; }
+  .m-zine .zine__arrow--prev { left: 28px; }
+  .m-zine .zine__arrow--next { right: 28px; }
 }

@@ -480,8 +480,9 @@ h1, h2, h3, p { margin: 0; }
   }
   .m-work__ill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .m-work__ill::after { padding: 1px; }
-  .m-work__art { position: absolute; top: 54px; left: 53px; width: 284px; display: flex; gap: 12px; }
-  .m-work__art .pill { width: 136px; padding: 0 8px; }
+  /* Illustrations · Printed Wear · Zines: each button as wide as its word, centred in one row */
+  .m-work__art { position: absolute; top: 54px; left: 20px; width: 350px; display: flex; justify-content: center; gap: 8px; }
+  .m-work__art .pill { width: auto; padding: 0 16px; white-space: nowrap; }
 
   .m-contact { gap: 20px; }
   .m-contact__title { position: relative; height: 61.913px; max-width: 300px !important; margin-inline: 0 !important; }

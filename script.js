@@ -5,7 +5,7 @@
   const CONTACT_EMAIL = "contactmetowork@gmail.com";
 
   // Fanzine views, exported from the Figma "Zine Page Turner" (one image per spread).
-  const FANZINE = [
+  const FANZINE_IDAS = [
     { src: "assets/fanzine/front-cover.webp", label: "Front cover", alt: "Idas das Vidas, front cover" },
     { src: "assets/fanzine/pages-02-03.webp", label: "2 – 3 of 12", alt: "Idas das Vidas, pages 2 and 3" },
     { src: "assets/fanzine/pages-04-05.webp", label: "4 – 5 of 12", alt: "Idas das Vidas, pages 4 and 5" },
@@ -269,6 +269,8 @@
 
   /* ---------- Fanzine page turner (Figma: Dissolve 300ms ease-out between views) ---------- */
   document.querySelectorAll("[data-zine]").forEach((z) => {
+    // a zine page can list its own views in data-pages; the Fanzine page uses FANZINE
+    const FANZINE = z.dataset.pages ? JSON.parse(z.dataset.pages) : FANZINE_IDAS;
     const [a, b] = z.querySelectorAll(".zine__spread");
     const hitL = z.querySelector(".zine__hit--left");
     const hitR = z.querySelector(".zine__hit--right");

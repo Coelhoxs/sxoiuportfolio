@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Voice Journal — Sxoiu Coelho</title>
+  <meta name="description" content="My Voice Journal, a 4-page digital zine by Sxoiu Coelho.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261208c">
+  <link rel="stylesheet" href="pages.css?v=202611231625">
+</head>
+<body>
+<header class="menubar">
+  <nav class="menu" aria-label="Main" style="--tab:1">
+    <span class="menu__indicator"></span>
+    <a class="menu__tab" href="index.html">Home</a>
+    <a class="menu__tab is-active" href="index.html#work" aria-current="page">Work</a>
+    <a class="menu__tab" href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="page">
+  
+  <main class="page__main">
+    <h1 class="h-page">My Voice Journal</h1>
+
+    <div class="zine" data-zine data-pages='[{"src":"assets/my-voice-journal/front-cover.webp","label":"Front cover","alt":"My Voice Journal, front cover"},{"src":"assets/my-voice-journal/pages-02-03.webp","label":"Pages 2–3","alt":"My Voice Journal, pages 2 and 3"},{"src":"assets/my-voice-journal/back-cover.webp","label":"Back cover","alt":"My Voice Journal, back cover"}]'>
+      <div class="zine__stage">
+        <img class="zine__spread is-current" src="assets/my-voice-journal/front-cover.webp" alt="My Voice Journal, front cover">
+        <img class="zine__spread" alt="" aria-hidden="true">
+        <button class="zine__hit zine__hit--left" aria-label="Previous pages"></button>
+        <button class="zine__hit zine__hit--right" aria-label="Next pages"></button>
+      </div>
+      <button class="zine__arrow zine__arrow--prev" aria-label="Previous spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+      <button class="zine__arrow zine__arrow--next" aria-label="Next spread"><img src="assets/icon-zine-next.svg" alt=""></button>
+      <p class="zine__label" aria-live="polite">Front cover</p>
+    </div>
+
+  </main>
+  <div class="footer-bar"></div>
+</div>
+
+<dialog class="lightbox"><img src="" alt=""><button class="lightbox__close" aria-label="Close">×</button></dialog>
+<script src="script.js?v=20261216a"></script>
+</body>
+</html>

@@ -333,10 +333,10 @@ h1, h2, h3, p { margin: 0; }
   padding: 0 31px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
-.d-freya { position: absolute; top: 788px; left: 86px; width: 193px; height: 189px; object-fit: cover; pointer-events: none; }
+.d-freya { position: absolute; z-index: 2; top: 788px; left: 86px; width: 193px; height: 189px; object-fit: cover; pointer-events: none; }
 
 /* Home: illustration arc (Figma: Arc Focus Carousel instance on Section / Home, 593x326 at 99,520) */
-.d-home__arc { position: absolute; top: 520px; left: 99px; width: 593px; height: 326px; }
+.d-home__arc { position: absolute; top: 520px; left: 99px; width: 593px; height: 326px; z-index: 1; }
 .d-home__arc .arc__stage { position: absolute; inset: 0; }
 .d-home__arc .arc__card {
   position: absolute; left: 296.5px; top: 297px;
@@ -361,8 +361,8 @@ h1, h2, h3, p { margin: 0; }
 .d-home__arc .arc__arrow:hover { transform: scale(1.12); }
 .d-home__arc .arc__arrow--prev { left: 192px; }
 .d-home__arc .arc__arrow--next { left: 380px; }
-.d-home__ellipse { position: absolute; top: 514px; left: 1019px; width: 348px; height: 167px; pointer-events: none; }
-.d-home__character { position: absolute; top: 217px; left: 964px; width: 644px; height: 713px; object-fit: cover; pointer-events: none; }
+.d-home__ellipse { position: absolute; z-index: 3; top: 514px; left: 1019px; width: 348px; height: 167px; pointer-events: none; }
+.d-home__character { position: absolute; z-index: 3; top: 217px; left: 964px; width: 644px; height: 713px; object-fit: cover; pointer-events: none; }
 
 /* Section / Work */
 /* Section / Video (Figma: Section / Video, 1728x972) */

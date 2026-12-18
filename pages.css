@@ -412,3 +412,50 @@
 .reel { display: block; width: 100%; aspect-ratio: 1728 / 962; object-fit: cover; background: #131217; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 820px) { .reels { padding-top: 0; } }
+
+/* ---------- My Voice Journal case study: phone layout in HTML (desktop slices hidden) ---------- */
+.csm { display: none; }
+@media (max-width: 820px) {
+  .study__sections .cs-d { display: none; }
+  .csm { display: block; padding: 40px 20px 8px; color: var(--text3); background: #fffff6; }
+  .csm--hero { padding-top: 32px; background: linear-gradient(160deg, #e9ebcf 0%, #efe9e4 45%, #e7e0e6 75%, #e3e6c4 100%); padding-bottom: 36px; }
+  .csm--screens { background: #f6f6fb; padding-bottom: 32px; }
+  .csm__meta { margin: 0; font: 500 15px/1.3 var(--font-body); color: #3d3d55; }
+  .csm__titlerow { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .csm__titlerow img { width: 44px; height: 44px; flex: none; }
+  .csm__title { margin: 0; font: 700 26px/1.15 var(--font-display); color: #1a3a8f; letter-spacing: .1px; }
+  .csm__lead { margin: 16px 0 0; font: 500 17px/1.5 var(--font-body); }
+  .csm__track { margin: 8px -20px 0; padding-left: 20px; padding-right: 20px; scroll-padding: 0 20px; }
+  .csm__ph { flex-basis: 58%; }
+  .csm__ph img { border-radius: 30px; box-shadow: 0 10px 24px rgba(30, 25, 40, .18); }
+  .csm__ph figcaption { display: block; font: 500 14px/1.35 var(--font-body); color: #3d3d55; }
+  .csm__ph figcaption b { display: block; width: auto; height: auto; min-width: 0; background: none; color: var(--text3); text-align: left; font: 700 15px/1.3 var(--font-body); margin-bottom: 2px; }
+  .csm__h3 { margin: 28px 0 0; font: 700 20px/1.2 var(--font-display); }
+  .csm__h2 { margin: 0; font: 600 24px/1.2 var(--font-body); }
+  .csm__small { margin: 14px 0 8px; font: 500 14px/1.3 var(--font-body); }
+  .csm__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .csm__chip { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 17px; font: 600 12px/1 var(--font-body); letter-spacing: .3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .csm__note { margin: 14px 0 0; font: 500 14px/1.45 var(--font-body); color: #3d3d55; }
+  .csm__dl { margin: 24px 0 0; display: grid; gap: 12px; }
+  .csm__dl div { display: block; }
+  .csm__dl dt { display: inline; font: 700 17px/1.45 var(--font-body); margin-right: 8px; }
+  .csm__dl dd { display: inline; margin: 0; font: 500 17px/1.45 var(--font-body); }
+  .csm__body { margin: 12px 0 0; font: 500 16px/1.5 var(--font-body); }
+  .csm--challenge { padding-top: 56px; padding-bottom: 24px; }
+  .csm__quote { margin: 24px 0 0; font: 500 22px/1.4 var(--font-body); }
+  .csm__by { margin: 16px 0 0; padding-left: 36px; position: relative; font: 500 15px/1.3 var(--font-body); color: #6b6f88; }
+  .csm__by::before { content: ""; position: absolute; left: 0; top: 50%; width: 26px; border-top: 1.5px solid #3a3974; }
+  .csm__pains { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid #c9cbe0; }
+  .csm__pains li { padding: 20px 0; border-bottom: 1px solid #e3e4ef; }
+  .csm__pains span { font: 700 14px/1 var(--font-display); color: #3a3974; }
+  .csm__pains h3 { margin: 8px 0 0; font: 600 19px/1.25 var(--font-body); }
+  .csm__pains p { margin: 6px 0 0; font: 500 16px/1.45 var(--font-body); color: #4a4f6a; }
+  .csm--ds { padding-top: 48px; padding-bottom: 24px; }
+  .csm__sheet { margin: 20px -20px 0; padding: 0 20px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .csm__sheet::-webkit-scrollbar { display: none; }
+  .csm__sheet img { display: block; width: 720px; max-width: none; height: auto; border-radius: 16px; }
+  .csm--ds .ki-m__hint { margin-left: 0; }
+  .study__slide--vj { padding: 16px 0 8px; background: #fffff6; }
+  .study__slide--vj > img { display: none; }
+  .study__slide--vj .study__link { --u: 1px; --x: 0; --y: 0; --w: 155; position: static; margin: 0 auto; background: none; }
+}

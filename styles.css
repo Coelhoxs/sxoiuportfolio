@@ -298,7 +298,7 @@ h1, h2, h3, p { margin: 0; }
 .desk { width: 1728px; zoom: var(--z, 1); }
 .desk__canvas {
   position: relative;
-  height: 5295px;
+  height: 4323px;
   background: var(--cream);
   overflow: hidden;
 }
@@ -366,7 +366,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Section / Work */
 /* Section / Video (Figma: Section / Video, 1728x972) */
-.d-video { position: absolute; top: 2070px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
+.d-video { position: absolute; top: 1098px; left: 0; width: 1728px; height: 972px; background: #131217; overflow: hidden; }
 .d-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* stickers placed over the video (Figma: Section / Video), positioned as % so the phone version scales with them */
 .video-sticker { position: absolute; height: auto; pointer-events: none; }
@@ -374,7 +374,7 @@ h1, h2, h3, p { margin: 0; }
 .video-link { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 .video-sticker { z-index: 2; }
 
-.d-work { position: absolute; top: 3042px; left: 0; width: 1728px; height: 1136px; }
+.d-work { position: absolute; top: 2070px; left: 0; width: 1728px; height: 1136px; }
 .d-work__bg {
   position: absolute; top: 0; left: 0;
   width: 1728px; height: 1107px;
@@ -421,7 +421,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Section / Contact */
 .d-contact {
-  position: absolute; top: 4149px; left: 0;
+  position: absolute; top: 3177px; left: 0;
   width: 1728px; height: 1146px;
   background: var(--cream);
   z-index: 2;

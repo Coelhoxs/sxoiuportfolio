@@ -315,25 +315,54 @@ h1, h2, h3, p { margin: 0; }
 .d-home__bg { position: absolute; top: 75px; left: 0; width: 1728px; height: 998px; transform: scaleY(-1); pointer-events: none; }
 .d-headline {
   position: absolute;
-  top: 230px; left: 109px;
-  width: 1510px;
-  font: 700 73.569px/146.168px var(--font-display);
-  letter-spacing: .1612px;
+  top: 189px; left: 109px;
+  width: 945px;
+  font: 700 46.04px/91.47px var(--font-display);
+  letter-spacing: .1009px;
   color: var(--text3);
 }
-.d-photo { position: absolute; top: 752px; left: 284px; width: 306px; height: 166px; }
+.d-photo { position: absolute; top: 756px; left: 249px; width: 306px; height: 166px; }
 .d-photo img { position: absolute; top: 14px; left: 20px; width: 266px; height: 138px; object-fit: cover; object-position: bottom; transition: transform .3s; }
 .d-photo:hover img { transform: rotate(-1.5deg) scale(1.02); }
-.d-cursor { position: absolute; top: 878px; left: 554px; width: 45px; height: 47.238px; pointer-events: none; }
+.d-cursor { position: absolute; top: 882px; left: 519px; width: 45px; height: 47.238px; pointer-events: none; }
 .d-cursor img { position: absolute; top: -5.48%; left: -5.75%; width: 111.5%; height: 110.96%; }
 .d-home__menu {
   position: absolute;
-  top: 703px; left: 86px;
+  top: 453px; left: 692px;
   width: 198px;
   padding: 0 31px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
 .d-freya { position: absolute; top: 788px; left: 86px; width: 193px; height: 189px; object-fit: cover; pointer-events: none; }
+
+/* Home: illustration arc (Figma: Arc Focus Carousel instance on Section / Home, 593x326 at 99,520) */
+.d-home__arc { position: absolute; top: 520px; left: 99px; width: 593px; height: 326px; }
+.d-home__arc .arc__stage { position: absolute; inset: 0; }
+.d-home__arc .arc__card {
+  position: absolute; left: 296.5px; top: 297px;
+  width: 74px; height: 97px; margin: -48.5px 0 0 -37px;
+  border-radius: 7.9px; overflow: hidden; cursor: pointer; padding: 0; border: 0; background: #17171c;
+  box-shadow: 0 6.9px 13.8px rgba(18, 13, 51, .22);
+  transform: rotate(calc(var(--off, 0) * 24deg)) translateY(-228px) scale(var(--s, 1));
+  transition: transform .5s cubic-bezier(.4, 0, .2, 1), opacity .4s;
+  z-index: var(--z, 1);
+}
+.d-home__arc .arc__card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+.d-home__arc { --front: 1.54; }
+.d-home__arc .arc__card.is-front { cursor: zoom-in; }
+.d-home__arc .arc__card:not(.is-front):hover { --s: 1.08; }
+.d-home__arc .arc__card.no-anim { transition: none; }
+.d-home__arc .arc__arrow {
+  position: absolute; top: 213px; width: 22px; height: 22px; padding: 0;
+  border-radius: 11px; background: #fff; border: 1px solid #d9d9e0;
+  font: 600 12px/1 var(--font-body); color: #01092f; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: transform .2s;
+}
+.d-home__arc .arc__arrow:hover { transform: scale(1.12); }
+.d-home__arc .arc__arrow--prev { left: 192px; }
+.d-home__arc .arc__arrow--next { left: 380px; }
+.d-home__ellipse { position: absolute; top: 514px; left: 1019px; width: 348px; height: 167px; pointer-events: none; }
+.d-home__character { position: absolute; top: 217px; left: 964px; width: 644px; height: 713px; object-fit: cover; pointer-events: none; }
 
 /* Section / Work */
 /* Section / Video (Figma: Section / Video, 1728x972) */

@@ -206,7 +206,7 @@
     thumbs.forEach((t, k) => t.addEventListener("click", () => go(k)));
     slides.forEach((s) => s.addEventListener("click", () => openLightbox(s.dataset.full, s.querySelector("img").alt)));
     swipe(g.querySelector(".gallery__viewport"), (dir) => go(i + dir));
-    document.addEventListener("keydown", (e) => {
+    if (arc.dataset.arcKeys !== "off") document.addEventListener("keydown", (e) => {
       if (dlg && dlg.open) return;
       if (e.key === "ArrowRight") go(i + 1);
       if (e.key === "ArrowLeft") go(i - 1);
@@ -221,7 +221,7 @@
     const title = arc.querySelector(".arc__title");
     const link = arc.querySelector(".arc__link");
     const dotsBox = arc.querySelector(".arc__dots");
-    const dots = cards.map(() => dotsBox.appendChild(document.createElement("span")));
+    const dots = dotsBox ? cards.map(() => dotsBox.appendChild(document.createElement("span"))) : [];
     const half = Math.floor(n / 2);
     const offs = cards.map(() => null);
     let i = 0;
@@ -238,13 +238,13 @@
         c.style.setProperty("--z", 10 - Math.abs(off));
         c.classList.toggle("is-front", off === 0);
         c.tabIndex = off === 0 ? 0 : -1;
-        const op = Math.abs(off) >= 3 ? 0.4 : 1;
+        const op = arc.dataset.arcDim !== "off" && Math.abs(off) >= 3 ? 0.4 : 1;
         if (wrap) { void c.offsetWidth; c.classList.remove("no-anim"); }
         c.style.opacity = op;
         offs[k] = off;
       });
       dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
-      count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      if (count) count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
       if (title) title.textContent = cards[i].dataset.title || "";
       if (link) {
         const href = cards[i].dataset.link;
@@ -259,7 +259,7 @@
     arc.querySelector(".arc__arrow--prev").addEventListener("click", () => go(i - 1));
     arc.querySelector(".arc__arrow--next").addEventListener("click", () => go(i + 1));
     swipe(arc.querySelector(".arc__stage"), (dir) => go(i + dir));
-    document.addEventListener("keydown", (e) => {
+    if (arc.dataset.arcKeys !== "off") document.addEventListener("keydown", (e) => {
       if (dlg && dlg.open) return;
       if (e.key === "ArrowRight") go(i + 1);
       if (e.key === "ArrowLeft") go(i - 1);

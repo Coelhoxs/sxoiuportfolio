@@ -460,19 +460,22 @@ h1, h2, h3, p { margin: 0; }
   }
   .m-hero > *, .m-contact > * { width: 100%; max-width: 440px; margin-inline: auto; }
 
-  /* fit the visible screen (in-app browsers are shorter than 852px) and keep the content centred in it */
-  .m-hero { padding: 104px 20px 40px; gap: 28px; position: relative; min-height: 100vh; min-height: 100svh; }
+  /* Phone Home (Figma: Home – Phone (draft: character), 390x912) – layers keep the frame's positions on a centred stage */
+  .m-hero { padding: 0; min-height: 0; display: block; position: relative; }
+  .m-hero > .m-hero__stage { position: relative; width: 390px; max-width: none; height: 912px; margin-inline: auto; }
   .m-headline {
-    font: 700 36px/1.15 var(--font-display);
+    position: absolute; top: 100px; left: 20px; width: 350px;
+    font: 700 24px/36px var(--font-display);
     letter-spacing: .1753px;
     color: var(--text3);
   }
-  .m-portrait { position: relative; height: 182.164px; width: 341px !important; max-width: 341px !important; margin-inline: auto !important; }
-  .m-photo { position: absolute; top: 64.08px; left: 132px; width: 208.772px; height: 113.255px; }
-  .m-photo img { position: absolute; top: 9.55px; left: 13.65px; width: 180.977px; height: 94.152px; object-fit: cover; object-position: bottom; }
-  .m-cursor { position: absolute; top: 150.05px; left: 316.21px; width: 30.702px; height: 32.229px; pointer-events: none; }
+  .m-seat { position: absolute; top: 664px; left: 58px; width: 178px; height: 85.4px; pointer-events: none; }
+  .m-character { position: absolute; top: 515px; left: 30px; width: 330px; height: 365.4px; object-fit: cover; pointer-events: none; }
+  .m-photo { position: absolute; top: 328px; left: 68.5px; width: 274px; height: 148.6px; z-index: 2; }
+  .m-photo img { position: absolute; top: 12.5px; left: 17.9px; width: 238.2px; height: 123.6px; object-fit: cover; object-position: bottom; }
+  .m-cursor { position: absolute; top: 438px; left: 306.5px; width: 40px; height: 42px; pointer-events: none; z-index: 3; }
   .m-cursor img { position: absolute; top: -5.48%; left: -5.75%; width: 111.5%; height: 110.96%; }
-  .m-freya { position: absolute; top: 53.22px; left: 0; width: 131.676px; height: 128.947px; object-fit: cover; pointer-events: none; z-index: 3; }
+  .m-freya { position: absolute; top: 341px; left: 23.5px; width: 131.7px; height: 129px; object-fit: cover; pointer-events: none; z-index: 4; }
 
   .m-video { position: relative; aspect-ratio: 16 / 9; background: #131217; overflow: hidden; }
   .m-video__player { display: block; width: 100%; height: 100%; object-fit: cover; }
